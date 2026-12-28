@@ -69,6 +69,9 @@ test.describe("SmoothScroll functional behaviour", () => {
     await page.waitForFunction(() => window.scrollY > 100, undefined, { timeout: 4000 });
     await page.keyboard.press("End");
     await page.waitForFunction(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4, undefined, { timeout: 4000 });
+    // Chromium itself drops a Home that arrives as the End scroll finishes (plain page, no library, busy 2-core machine: 8 of 15
+    // runs stuck at the bottom; 0 of 15 once the scroll has settled), so let it settle first.
+    await settledScrollY(page);
     await page.keyboard.press("Home");
     await page.waitForFunction(() => window.scrollY === 0, undefined, { timeout: 4000 });
   });
