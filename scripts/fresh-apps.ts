@@ -644,7 +644,14 @@ async function checkPage(
     // (drawn once per change; the bench's reduced-motion spec proves it then draws no frames), and with no WebGL any 2D-canvas item
     // (it never needed WebGL). Every other canvas fails, as before.
     const allowed = NO_GL ? CANVAS_ITEMS : STILL_FRAME_ITEMS;
-    const found = await page.evaluate((ok) => [...document.querySelectorAll("canvas")].map((c) => c.closest("[data-frictionborn-item]")?.getAttribute("data-frictionborn-item") ?? "(none)").map((n) => ({ n, ok: ok.includes(n) })), allowed);
+    const found = await page.evaluate((ok) => [...document.querySelectorAll("canvas")].map((c) => {
+      // FlintButton marks its <button>, and its canvas is that button's sibling: then the nearest marked ancestor is the page's
+      // SmoothScroll. The app's own data-testid="item-<name>" wrapper names the owner when it is the closer of the two.
+      const marked = c.closest("[data-frictionborn-item]");
+      const wrapper = c.closest("[data-testid^='item-']");
+      const closer = wrapper && (!marked || marked.contains(wrapper)) ? wrapper : marked;
+      return closer === wrapper && wrapper ? wrapper.getAttribute("data-testid")!.slice("item-".length) : marked?.getAttribute("data-frictionborn-item") ?? "(none)";
+    }).map((n) => ({ n, ok: ok.includes(n) })), allowed);
     const stray = found.filter((f) => !f.ok);
     console.log(`    ${NO_GL ? "no-GL mode (tier 1 posters)" : "reduced motion"}: ${stray.length} canvases (expected 0)${found.length > stray.length ? `; ${found.length - stray.length} allowed in ${[...new Set(found.filter((f) => f.ok).map((f) => f.n))].join(", ")}` : ""}`);
     if (stray.length !== 0) problems.push(`${label} ${stray.length} canvases in ${NO_GL ? "no-GL mode" : "reduced motion"} (${[...new Set(stray.map((f) => f.n))].join(", ")})`);
