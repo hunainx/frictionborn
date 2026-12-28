@@ -11,7 +11,7 @@ const RATE = 0.35;
 test.describe("MeshGradient default speed", () => {
   test.skip(item !== "mesh-gradient", "mesh-gradient only");
 
-  test("with no props the shader clock runs at 0.35 s per real second", async ({ page }) => {
+  test("with no props the shader clock runs at 0.35 s per real second", async ({ page, browserName }) => {
     await page.addInitScript(() => {
       const w = window as any;
       w.__meshTime = [];
@@ -33,6 +33,10 @@ test.describe("MeshGradient default speed", () => {
     const canvas = page.locator("[data-frictionborn-item='mesh-gradient'] canvas").first();
     const hasCanvas = await canvas.waitFor({ state: "attached", timeout: 8000 }).then(() => true, () => false);
     test.skip(!hasCanvas, "no WebGL canvas in this browser");
+    // The canvas element is attached before its context is requested. Firefox in the CI image cannot create WebGL2, so the item shows
+    // its poster and the shader clock never starts. Chromium always has WebGL2 here (SwiftShader), so there it stays a failure.
+    const hasWebGL2 = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+    test.skip(!hasWebGL2 && browserName !== "chromium", "this browser cannot create a WebGL2 context");
     await page.waitForFunction(() => (window as any).__meshTime.length > 30, null, { timeout: 15000 });
     await page.waitForTimeout(2500);
     const samples: [number, number][] = await page.evaluate(() => (window as any).__meshTime);
