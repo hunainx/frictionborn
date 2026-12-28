@@ -81,13 +81,5 @@ export default [
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-this-alias": "warn"
     }
-  },
-  {
-    // eslint-plugin-react-hooks@7.1.1 (DECISIONS 62): distortion-image.tsx deduplicates its dev-only strength range warning via
-    // warnedStrengthRef during render, and is locked to its committed release bench SHA by scripts/merge-evidence.ts.
-    files: ["registry/items/distortion-image/distortion-image.tsx"],
-    rules: {
-      "react-hooks/refs": "warn"
-    }
   }
 ];

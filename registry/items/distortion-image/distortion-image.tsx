@@ -152,11 +152,13 @@ export function DistortionImage({
     }
   }
 
-  let clampedStrength = strength;
   const isOutOfRange = Number.isNaN(strength) || strength < 0 || strength > 1;
+  const clampedStrength = Number.isNaN(strength) ? 0 : Math.max(0, Math.min(1, strength));
   const warnedStrengthRef = useRef<number | null>(null);
 
-  if (isOutOfRange) {
+  // Dev-only, once per bad value. In an effect, not in render: refs are not read or written during render.
+  useEffect(() => {
+    if (!isOutOfRange) return;
     let isDev = false;
     try {
       if (typeof process !== "undefined" && process.env?.NODE_ENV) {
@@ -175,8 +177,7 @@ export function DistortionImage({
       warnedStrengthRef.current = strength;
       console.warn(`[frictionborn/distortion-image] strength must be between 0 and 1, got ${strength}. Clamping.`);
     }
-    clampedStrength = Number.isNaN(strength) ? 0 : Math.max(0, Math.min(1, strength));
-  }
+  }, [isOutOfRange, strength]);
 
   const setImgRef = useCallback((node: HTMLImageElement | null) => {
     imgRef.current = node;
