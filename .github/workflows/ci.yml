@@ -270,6 +270,10 @@ jobs:
 
       - name: Install latest lenis@1.x and test SmoothScroll
         run: |
-          pnpm add -D "lenis@^1"
+          # An exact version: `pnpm add lenis@^1` keeps the pinned 1.3.26, which already satisfies the range.
+          LATEST=$(npm view "lenis@^1" version --json | node -e 'const v = JSON.parse(require("fs").readFileSync(0, "utf8")); console.log([v].flat().at(-1))')
+          pnpm add -D "lenis@$LATEST"
+          test "$(node -p 'require("./node_modules/lenis/package.json").version')" = "$LATEST"
           pnpm test test/smooth-scroll.test.tsx
-          pnpm bench --item smooth-scroll
+          # this job installs Chromium only
+          pnpm bench --item smooth-scroll --project chromium-desktop
