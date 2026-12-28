@@ -83,6 +83,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --ipc=host
+    env:
+      HOME: /root # Firefox refuses to start as root when $HOME (GitHub sets /github/home) belongs to another user
     strategy:
       fail-fast: false
       matrix:
