@@ -294,6 +294,8 @@ test.describe("EmberCore pixel-reading interactions and hero page scroll safety"
   });
 
   test("a vertical touch swipe on /studio (hero mode) still scrolls the page", async ({ page }, testInfo) => {
+    // Tier-3 WebGL in software on a 2-vCPU runner: normally 15-40 s, sometimes past the 45 s default.
+    test.setTimeout(120_000);
     test.skip(!["chromium-mobile", "chromium-desktop"].includes(testInfo.project.name), "chromium touch swipe spec");
     const targetUrl = STUDIO_URL ? `${STUDIO_URL.replace(/\/$/, "")}/studio` : "/items/ember-core?tier=3&hero=1";
     if (STUDIO_URL) {
@@ -486,6 +488,8 @@ test.describe("EmberCore pixel-reading interactions and hero page scroll safety"
   });
 
   test("filament contrast passes in dark and light themes and fails on low contrast", async ({ page }, testInfo) => {
+    // Tier-3 WebGL in software on a 2-vCPU runner: normally 15-40 s, sometimes past the 45 s default.
+    test.setTimeout(120_000);
     test.skip(testInfo.project.name !== "chromium-desktop", "desktop dark/light filament contrast spec");
     await installReadbackHelper(page);
     await page.goto("/items/ember-core?tier=3");
