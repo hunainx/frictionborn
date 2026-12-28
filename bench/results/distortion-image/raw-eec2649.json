@@ -1,7 +1,7 @@
 {
   "item": "distortion-image",
-  "commit": "801163e",
-  "date": "2026-10-21",
+  "commit": "eec2649",
+  "date": "2026-12-28",
   "playwright": {
     "projects": {
       "chromium-desktop": {
@@ -1055,13 +1055,13 @@
   },
   "probes": [
     {
-      "file": "measurement-1792617877602-5de06b5a.json",
+      "file": "measurement-1798459021578-3a642abb.json",
       "data": {
         "cls": 0
       }
     },
     {
-      "file": "measurement-1792617878480-dcad1375.json",
+      "file": "measurement-1798459022274-abd5a48f.json",
       "data": {
         "framesWhenIdle": {
           "offscreen": 0
@@ -1069,7 +1069,7 @@
       }
     },
     {
-      "file": "measurement-1792617878575-176a1451.json",
+      "file": "measurement-1798459022412-607112ac.json",
       "data": {
         "framesWhenIdle": {
           "hiddenTab": 0
@@ -1077,7 +1077,7 @@
       }
     },
     {
-      "file": "measurement-1792617878859-9c920f5d.json",
+      "file": "measurement-1798459023845-f4567083.json",
       "data": {
         "axe": {
           "serious": 0,
@@ -1086,7 +1086,7 @@
       }
     },
     {
-      "file": "measurement-1792617891655-3f326d8b.json",
+      "file": "measurement-1798459043349-cf159e40.json",
       "data": {
         "framesWhenIdle": {
           "reducedMotion": 0
@@ -1094,21 +1094,13 @@
       }
     },
     {
-      "file": "measurement-1792617895075-a4f739ee.json",
+      "file": "measurement-1798459054078-d0482af1.json",
       "data": {
         "cls": 0
       }
     },
     {
-      "file": "measurement-1792617896047-eab28749.json",
-      "data": {
-        "framesWhenIdle": {
-          "offscreen": 0
-        }
-      }
-    },
-    {
-      "file": "measurement-1792617896481-03a3e0ef.json",
+      "file": "measurement-1798459054292-abace7fc.json",
       "data": {
         "axe": {
           "serious": 0,
@@ -1117,7 +1109,15 @@
       }
     },
     {
-      "file": "measurement-1792617897838-a656e83a.json",
+      "file": "measurement-1798459056681-283712de.json",
+      "data": {
+        "framesWhenIdle": {
+          "offscreen": 0
+        }
+      }
+    },
+    {
+      "file": "measurement-1798459059763-44c78cc3.json",
       "data": {
         "framesWhenIdle": {
           "hiddenTab": 0
@@ -1125,7 +1125,7 @@
       }
     },
     {
-      "file": "measurement-1792617900758-4be72050.json",
+      "file": "measurement-1798459065549-4e4a65bd.json",
       "data": {
         "framesWhenIdle": {
           "reducedMotion": 0
@@ -1133,13 +1133,13 @@
       }
     },
     {
-      "file": "measurement-1792617910570-a4a67286.json",
+      "file": "measurement-1798459078586-3d03fda4.json",
       "data": {
         "cls": 0
       }
     },
     {
-      "file": "measurement-1792617910593-2db3a8a2.json",
+      "file": "measurement-1798459081058-070a388c.json",
       "data": {
         "framesWhenIdle": {
           "offscreen": 0
@@ -1147,7 +1147,7 @@
       }
     },
     {
-      "file": "measurement-1792617911804-045b7b76.json",
+      "file": "measurement-1798459081345-b7ecf8d7.json",
       "data": {
         "framesWhenIdle": {
           "hiddenTab": 0
@@ -1155,7 +1155,7 @@
       }
     },
     {
-      "file": "measurement-1792617912039-b18b95a3.json",
+      "file": "measurement-1798459092537-8a6535a5.json",
       "data": {
         "axe": {
           "serious": 0,
@@ -1164,7 +1164,7 @@
       }
     },
     {
-      "file": "measurement-1792617930374-1da53ee3.json",
+      "file": "measurement-1798459111755-c6da0627.json",
       "data": {
         "framesWhenIdle": {
           "reducedMotion": 0
@@ -1172,13 +1172,7 @@
       }
     },
     {
-      "file": "measurement-1792617934648-35b4d6b9.json",
-      "data": {
-        "cls": 0
-      }
-    },
-    {
-      "file": "measurement-1792617935372-65f80902.json",
+      "file": "measurement-1798459123365-9d289bd2.json",
       "data": {
         "framesWhenIdle": {
           "offscreen": 0
@@ -1186,7 +1180,13 @@
       }
     },
     {
-      "file": "measurement-1792617935715-3fb15251.json",
+      "file": "measurement-1798459123383-f97d4b82.json",
+      "data": {
+        "cls": 0
+      }
+    },
+    {
+      "file": "measurement-1798459125214-a0303619.json",
       "data": {
         "framesWhenIdle": {
           "hiddenTab": 0
@@ -1194,7 +1194,7 @@
       }
     },
     {
-      "file": "measurement-1792617936728-2d9e68b9.json",
+      "file": "measurement-1798459129217-6c9131b6.json",
       "data": {
         "axe": {
           "serious": 0,
@@ -1203,7 +1203,7 @@
       }
     },
     {
-      "file": "measurement-1792617962387-65640557.json",
+      "file": "measurement-1798459157933-ac7dc8fc.json",
       "data": {
         "framesWhenIdle": {
           "reducedMotion": 0
@@ -1211,13 +1211,21 @@
       }
     },
     {
-      "file": "measurement-1792617968794-48f86b1d.json",
+      "file": "measurement-1798459173376-f0f42881.json",
       "data": {
         "cls": 0
       }
     },
     {
-      "file": "measurement-1792617969554-e8477959.json",
+      "file": "measurement-1798459174593-1665de95.json",
+      "data": {
+        "framesWhenIdle": {
+          "offscreen": 0
+        }
+      }
+    },
+    {
+      "file": "measurement-1798459177559-8689c0e1.json",
       "data": {
         "axe": {
           "serious": 0,
@@ -1226,15 +1234,7 @@
       }
     },
     {
-      "file": "measurement-1792617969994-b5d1a2be.json",
-      "data": {
-        "framesWhenIdle": {
-          "offscreen": 0
-        }
-      }
-    },
-    {
-      "file": "measurement-1792617972035-382ad6d2.json",
+      "file": "measurement-1798459179424-d7e382e3.json",
       "data": {
         "framesWhenIdle": {
           "hiddenTab": 0
@@ -1242,7 +1242,7 @@
       }
     },
     {
-      "file": "measurement-1792617983981-c5a53b03.json",
+      "file": "measurement-1798459191406-052b5c52.json",
       "data": {
         "framesWhenIdle": {
           "reducedMotion": 0

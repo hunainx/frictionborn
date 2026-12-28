@@ -1,10 +1,10 @@
 {
-  "commit": "ffd0225",
+  "commit": "eec2649",
   "treeClean": true,
-  "resultsHash": "ff23668eb7f8429658192baec0bd7a474f69bede5ff32505496ef3f1a35afd9a",
-  "date": "2026-10-21",
+  "resultsHash": "4423b236ffc2b58995a2160bc1d0c49b30d2a4d18806b3c0c1611c90855a2b8a",
+  "date": "2026-12-28",
   "sizeKB": {
-    "initial": 4.6,
+    "initial": 4.66,
     "deferred": 4.31,
     "method": "gzip-9"
   },
@@ -24,7 +24,7 @@
       "via": "playwright",
       "tier": 3,
       "result": "pass",
-      "date": "2026-10-21",
+      "date": "2026-12-28",
       "notes": "29 passed, 0 failed"
     },
     {
@@ -32,7 +32,7 @@
       "via": "playwright",
       "tier": 2,
       "result": "pass",
-      "date": "2026-10-21",
+      "date": "2026-12-28",
       "notes": "26 passed, 0 failed"
     },
     {
@@ -40,7 +40,7 @@
       "via": "playwright",
       "tier": 3,
       "result": "pass",
-      "date": "2026-10-21",
+      "date": "2026-12-28",
       "notes": "26 passed, 0 failed"
     },
     {
@@ -48,7 +48,7 @@
       "via": "playwright",
       "tier": 3,
       "result": "pass",
-      "date": "2026-10-21",
+      "date": "2026-12-28",
       "notes": "24 passed, 0 failed"
     },
     {
@@ -56,7 +56,7 @@
       "via": "playwright",
       "tier": 2,
       "result": "pass",
-      "date": "2026-10-21",
+      "date": "2026-12-28",
       "notes": "24 passed, 0 failed"
     }
   ]
