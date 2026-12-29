@@ -23,6 +23,7 @@ import { promisify } from "node:util";
 import { chromium, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { buildRegistry } from "./build-registry.ts";
 import { registryItemFiles } from "./registry-items.ts";
+import { ensureDemoImages } from "../bench/demo-images.ts";
 
 const execAsync = promisify(exec);
 
@@ -1025,6 +1026,8 @@ export async function runFreshAppsCheck(): Promise<void> {
   fs.mkdirSync(screenshotsDir, { recursive: true });
   const itemUrls = items.map((i) => `http://127.0.0.1:${REGISTRY_PORT}/r/${i}.json`).join(" ");
   const artFiles = ["art-1.webp", "art-4.webp"];
+  // The repo ships no media (public/assets/distortion/ is gitignored), so draw the demo pictures the bench uses before copying them.
+  await ensureDemoImages(root);
   const copyArt = (dest: string) => {
     fs.mkdirSync(dest, { recursive: true });
     for (const f of artFiles) fs.copyFileSync(path.join(root, "public", "assets", "distortion", f), path.join(dest, f));
